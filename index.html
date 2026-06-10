@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logster Resume</title>
+  <style>
+    :root {
+      --ink: #0a0d10;
+      --ink-2: #111820;
+      --paper: #f7f8f9;
+      --white: #ffffff;
+      --line: #d6dbe0;
+      --text: #15191f;
+      --muted: #5d6874;
+      --red: #f02d36;
+      --blue: #55749f;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .top {
+      min-height: 72vh;
+      color: var(--white);
+      background:
+        linear-gradient(120deg, rgba(10, 13, 16, 0.98), rgba(10, 13, 16, 0.88)),
+        radial-gradient(circle at 78% 20%, rgba(85, 116, 159, 0.28), transparent 38%),
+        var(--ink);
+      border-bottom: 3px solid var(--red);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 26px 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .brand {
+      color: var(--red);
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:first-child {
+      color: var(--red);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(330px, 1.06fr);
+      gap: 56px;
+      align-items: center;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 64px 28px 52px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(72px, 12vw, 142px);
+      line-height: 0.86;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .role {
+      margin-top: 28px;
+      color: #7492bd;
+      font-size: clamp(16px, 2vw, 24px);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .mark {
+      width: 70px;
+      height: 4px;
+      margin: 28px 0;
+      background: var(--red);
+    }
+
+    .summary {
+      max-width: 500px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    .video-shell {
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 4px;
+      background: #050608;
+      object-fit: cover;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 28px 54px;
+    }
+
+    .stat {
+      min-height: 76px;
+      padding-left: 24px;
+      border-left: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .stat b {
+      display: block;
+      color: #83a0c8;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 15px;
+    }
+
+    main {
+      background: linear-gradient(180deg, var(--white), var(--paper));
+    }
+
+    .section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 54px 28px 64px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .section .mark {
+      width: 48px;
+      height: 3px;
+      margin: 18px 0 26px;
+    }
+
+    .achievement-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .achievement {
+      display: grid;
+      grid-template-columns: 126px 1fr 70px;
+      align-items: stretch;
+      overflow: hidden;
+      min-height: 112px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .icon-box {
+      display: grid;
+      place-items: center;
+      background: var(--ink-2);
+      color: var(--red);
+    }
+
+    .icon-box svg {
+      width: 52px;
+      height: 52px;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      fill: none;
+    }
+
+    .achievement-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 22px 28px;
+      border-left: 2px solid var(--blue);
+    }
+
+    .achievement h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .achievement p {
+      max-width: 660px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .number {
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      font-size: 26px;
+      font-weight: 900;
+    }
+
+    .approach {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 30px;
+      align-items: stretch;
+      padding-top: 0;
+    }
+
+    .quote,
+    .contact-card {
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .quote {
+      padding: 34px 36px;
+      border-left: 4px solid var(--red);
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.25;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+    }
+
+    .contact-card {
+      display: grid;
+      align-content: center;
+      gap: 16px;
+      padding: 32px;
+    }
+
+    .contact-card h2 {
+      color: var(--white);
+      font-size: 24px;
+    }
+
+    .contact-card p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.5;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .contact-links a {
+      padding: 11px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 6px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 24px 28px 36px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .nav {
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 16px 22px;
+      }
+
+      .hero,
+      .approach {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        gap: 34px;
+        padding-top: 46px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .achievement {
+        grid-template-columns: 82px 1fr;
+      }
+
+      .number {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav {
+        padding: 22px 18px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero,
+      .stats,
+      .section,
+      footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .role {
+        letter-spacing: 0.06em;
+      }
+
+      .summary {
+        font-size: 17px;
+      }
+
+      .achievement {
+        grid-template-columns: 1fr;
+      }
+
+      .icon-box {
+        min-height: 72px;
+      }
+
+      .achievement-body {
+        border-left: 0;
+        border-top: 2px solid var(--blue);
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top" id="overview">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#overview">Logster</a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <section class="hero" aria-labelledby="resume-title">
+      <div>
+        <h1 id="resume-title">Logster</h1>
+        <div class="role">About Me</div>
+        <div class="mark"></div>
+        <p class="summary">
+          I want to be an AGO trainer since I believe I'm the most qualified for
+          this position. I've taught and practiced combat roleplay and descriptive
+          text for quite a while, with 2 years of experience.
+        </p>
+      </div>
+
+      <div class="video-shell" aria-label="Resume video">
+        <video controls preload="metadata" src="file:///C:/Users/Gauk30k/Videos/2026-06-01%2018-43-33.mp4">
+          Your browser cannot play this video.
+        </video>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Quick strengths">
+      <div class="stat">
+        <b>Focus</b>
+        <span>CRP · CQB · Descriptive RP</span>
+      </div>
+      <div class="stat">
+        <b>Style</b>
+        <span>Lifelike · Immersive · Consistent</span>
+      </div>
+      <div class="stat">
+        <b>Strength</b>
+        <span>Teaching · Communication · Speed</span>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section" id="achievements" aria-labelledby="achievements-title">
+      <h2 id="achievements-title">Achievements</h2>
+      <div class="mark"></div>
+
+      <div class="achievement-list">
+        <article class="achievement">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="14"></circle><path d="M22 38l-4 18 14-8 14 8-4-18"></path><circle cx="32" cy="24" r="8"></circle></svg>
+          </div>
+          <div class="achievement-body">
+            <h3>Evaluated A on CRP life</h3>
+            <p>Evaluated A on CRP life by multiple individuals, some as far to say that I am A plus. Individuals include Saint Quedo and Kimox. I'm pretty happy I got evaluated that high, though I'm not sure if I truly am that good.</p>
+          </div>
+          <div class="number">01</div>
+        </article>
+
+        <article class="achievement">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M16 48L48 16M16 16l32 32"></path><path d="M23 9l8 8M41 9l-8 8M23 55l8-8M41 55l-8-8"></path></svg>
+          </div>
+          <div class="achievement-body">
+            <h3>Really good at CRP and CQB</h3>
+            <p>I've roleplayed for quite a while, so yes, I'm pretty good.</p>
+          </div>
+          <div class="number">02</div>
+        </article>
+
+        <article class="achievement">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M13 25h38M18 18h28M20 25v26M44 25v26M14 51h36"></path><path d="M32 18v33"></path></svg>
+          </div>
+          <div class="achievement-body">
+            <h3>Known in Zaibatsu in the past</h3>
+            <p>Known a bit in Zaibatsu in the past.</p>
+          </div>
+          <div class="number">03</div>
+        </article>
+
+        <article class="achievement">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M13 43a22 22 0 1 1 38 0"></path><path d="M21 43h22"></path><path d="M32 36l12-14"></path><circle cx="32" cy="36" r="3"></circle></svg>
+          </div>
+          <div class="achievement-body">
+            <h3>200 WPM</h3>
+            <p>I type really fast, there's a video with the proof.</p>
+          </div>
+          <div class="number">04</div>
+        </article>
+
+        <article class="achievement">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><circle cx="22" cy="18" r="7"></circle><path d="M12 54V35c0-6 4-10 10-10s10 4 10 10v19"></path><path d="M37 20h15v24H37"></path><path d="M37 28h10M37 36h7"></path></svg>
+          </div>
+          <div class="achievement-body">
+            <h3>Proud teacher of 12 students in descriptive roleplay</h3>
+            <p>I've taught 12 people how to roleplay properly and they turned out pretty good.</p>
+          </div>
+          <div class="number">05</div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section approach" id="approach" aria-label="Approach and contact">
+      <div class="quote">Good roleplay is about being taught by logster365, &#128521;</div>
+      <div class="contact-card" id="contact">
+        <h2>Contact</h2>
+        <p>nuh uh you aint getting it</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>2026 Logster. Resume page.</footer>
+</body>
+</html>
